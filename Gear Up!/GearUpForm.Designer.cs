@@ -30,8 +30,6 @@ namespace Triamec.Tam.Samples {
             System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;
             System.Windows.Forms.ToolStripMenuItem exitMenuItem;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GearUpForm));
-            System.Windows.Forms.ToolStripMenuItem viewToolStripMenuItem;
-            System.Windows.Forms.ToolStripMenuItem explorerMenuItem;
             System.Windows.Forms.ToolTip toolTip;
             System.Windows.Forms.GroupBox driveGroupBox;
             System.Windows.Forms.GroupBox motionGroupBox;
@@ -49,8 +47,6 @@ namespace Triamec.Tam.Samples {
             menuStrip = new System.Windows.Forms.MenuStrip();
             fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             exitMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            viewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            explorerMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             toolTip = new System.Windows.Forms.ToolTip(this.components);
             driveGroupBox = new System.Windows.Forms.GroupBox();
             motionGroupBox = new System.Windows.Forms.GroupBox();
@@ -70,8 +66,7 @@ namespace Triamec.Tam.Samples {
             menuStrip.GripMargin = new System.Windows.Forms.Padding(2, 2, 0, 2);
             menuStrip.ImageScalingSize = new System.Drawing.Size(40, 40);
             menuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            fileToolStripMenuItem,
-            viewToolStripMenuItem});
+            fileToolStripMenuItem});
             resources.ApplyResources(menuStrip, "menuStrip");
             menuStrip.Name = "menuStrip";
             // 
@@ -87,20 +82,6 @@ namespace Triamec.Tam.Samples {
             exitMenuItem.Name = "exitMenuItem";
             resources.ApplyResources(exitMenuItem, "exitMenuItem");
             exitMenuItem.Click += new System.EventHandler(this.Shutdown);
-            // 
-            // viewToolStripMenuItem
-            // 
-            viewToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            explorerMenuItem});
-            viewToolStripMenuItem.Name = "viewToolStripMenuItem";
-            resources.ApplyResources(viewToolStripMenuItem, "viewToolStripMenuItem");
-            // 
-            // explorerMenuItem
-            // 
-            explorerMenuItem.CheckOnClick = true;
-            explorerMenuItem.Name = "explorerMenuItem";
-            resources.ApplyResources(explorerMenuItem, "explorerMenuItem");
-            explorerMenuItem.Click += new System.EventHandler(this.OnExplorerMenuItemClick);
             // 
             // _moveNegativeButton
             // 

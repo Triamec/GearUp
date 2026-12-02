@@ -26,7 +26,6 @@
 
   <ItemGroup>
     <PackageReference Include="Triamec.Tam.TriaLink" Version="7.24.3" />
-    <PackageReference Include="Triamec.Tam.UI" Version="8.4.3" />
     <PackageReference Include="Triamec.Tools.TamaCompiler" Version="5.13.4" PrivateAssets="all" IncludeAssets="all" />
   </ItemGroup>
 

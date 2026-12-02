@@ -4,7 +4,6 @@ using System;
 using System.Windows.Forms;
 using Triamec.Tam.Samples.Properties;
 using Triamec.Tam.Subscriptions;
-using Triamec.Tam.UI;
 using Triamec.Tama;
 using Triamec.TriaLink;
 using RegisterMaster = Triamec.Tam.Rlid19.Register;
@@ -30,8 +29,6 @@ namespace Triamec.Tam.Samples {
         ISubscription _subscription;
 
         float _velocityMaximum;
-
-        TamExplorerForm _tamExplorerForm;
 
         #endregion Fields
 
@@ -84,8 +81,8 @@ namespace Triamec.Tam.Samples {
             System.Diagnostics.Debugger.Break();
 #endif
 
-            // Load the TAM configuration, showing progress in a dialog window.
-            LoadSurveyor.Load(Settings.Default.TamConfigurationPath, _topology, autoStart: true, mainForm: this);
+            // Load the TAM configuration.
+            _topology.Load(Settings.Default.TamConfigurationPath);
 
             // Find the two drives in the Tria-Link.
             // Iterate over the stations one by one
@@ -205,7 +202,7 @@ namespace Triamec.Tam.Samples {
             _subscription.Enable();
 
             // set slave into coupled move
-            _slaveAxis.CoupleIn(false);
+            _slaveAxis.CoupleIn();
         }
 
         /// <summary>
@@ -339,41 +336,6 @@ namespace Triamec.Tam.Samples {
         }
         #endregion Button handler methods
 
-        #region Menu handler methods
-        void OnExplorerMenuItemClick(object sender, EventArgs e) {
-            var menuItem = (ToolStripMenuItem)sender;
-
-            void onExplorerClosed(object s, FormClosedEventArgs a) {
-
-                // uncheck the menu item whenever the form is closed
-                menuItem.Checked = false;
-
-                var form = (Form)s;
-                form.Dispose();
-                form.FormClosed -= onExplorerClosed;
-            }
-
-            if ((_tamExplorerForm == null) || _tamExplorerForm.IsDisposed) {
-
-                // Create the TAM system explorer as a child window.
-                _tamExplorerForm = new TamExplorerForm {
-
-                    // Skip loading the TAM configuration when the explorer opens
-                    // because we already did this ourselves.
-                    AutoLoadTamConfiguration = false,
-
-                    // Tell the TAM system explorer the business object to work with.
-                    Topology = _topology
-                };
-
-                _tamExplorerForm.FormClosed += onExplorerClosed;
-            }
-
-            // Toggle the display of the TAM system explorer window.
-            _tamExplorerForm.Visible = menuItem.Checked;
-        }
-        #endregion Menu handler methods
-
         protected override void OnFormClosing(FormClosingEventArgs e) {
             const string message =
             "Do you want to disable the drives and close the program?";
@@ -390,8 +352,6 @@ namespace Triamec.Tam.Samples {
             }
 
         }
-
-
         #endregion GUI handler methods
     }
 }
